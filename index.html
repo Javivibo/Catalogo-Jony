@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Jony</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('fondo6.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: ##FEE5FF; 
+            background-color: #F8BFFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            padding: 15px 30px;
+            max-width: 500px;
+            margin: 20px auto 40px auto;
+            border: 1px solid #f0e2e4;
+        }
+
+        .catalogo-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .producto-card {
+            background-color: #F9C9FF;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #f0e2e4;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(212, 106, 125, 0.15);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #fcf8f8;
+            cursor: pointer; 
+            transition: opacity 0.2s;
+        }
+
+        .producto-imagen:hover {
+            opacity: 0.9;
+        }
+
+        .producto-nombre {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a4a4a;
+            margin: 15px 0 8px 0;
+        }
+
+        .producto-precio {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #d46a7d;
+            margin: 0 0 5px 0;
+        }
+
+        /* --- MODAL CON FONDO BORROSO --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            
+            /* Cambios aquí: Fondo blanco muy transparente + Efecto de desenfoque */
+            background-color: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(10px); /* Hace borroso lo que está detrás */
+            -webkit-backdrop-filter: blur(10px); /* Compatibilidad con Safari */
+            
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.mostrar {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-contenido {
+            max-width: 80%;
+            max-height: 80vh;
+            border-radius: 12px; /* Esquinas redondeadas para combinar con tu diseño */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* Sombra más suave */
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.mostrar .modal-contenido {
+            transform: scale(1);
+        }
+
+        /* Botón para cerrar (X) en color oscuro para que resalte sobre el fondo claro */
+        .bton-cerrar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #333333;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .bton-cerrar:hover {
+            color: #d46a7d;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Catálogo Jony</h1>
+
+    <div class="catalogo-container">
+        <div class="producto-card">
+            <img src="producto1.png" alt="Labial Mate" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Chica Astral Romaninky</h2>
+            <p class="producto-precio">$48.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto2.png" alt="Base de Maquillaje" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Ositos Cariñositos</h2>
+            <p class="producto-precio">$20.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto3.png" alt="Paleta de Sombras" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Signos Zodiacales</h2>
+            <p class="producto-precio">$60.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto4.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Sombras Hello Kitty</h2>
+            <p class="producto-precio">$55.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto5.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Hello Kitty</h2>
+            <p class="producto-precio">$18.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto6.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Alien</h2>
+            <p class="producto-precio">$40.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto7.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Paleta Terracota</h2>
+            <p class="producto-precio">$45.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto8.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Sombra Sanrio</h2>
+            <p class="producto-precio">$20.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto9.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Rubor Trio</h2>
+            <p class="producto-precio">$18.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto10.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Rubor Liquido </h2>
+            <p class="producto-precio">$8.500</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto11.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Rubor en Crema Fruta</h2>
+            <p class="producto-precio">$10.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto12.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Rubor en Barra Esponjita</h2>
+            <p class="producto-precio">$6.500</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto13.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Rubor en Polvo Esponjita6</h2>
+            <p class="producto-precio">$6.500</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto14.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Desmaquillante Agua de Rosas</h2>
+            <p class="producto-precio">$12.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto15.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Crema para Manos Sanrio</h2>
+            <p class="producto-precio">$5.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto16.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Exfoliante de Labios Sanrio</h2>
+            <p class="producto-precio">$4.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto17.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Valsamo</h2>
+            <p class="producto-precio">$8.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto18.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Vaselina</h2>
+            <p class="producto-precio">$3.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto19.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Labial Matte</h2>
+            <p class="producto-precio">$8.000</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="producto20.png" alt="Máscara de Pestañas" class="producto-imagen">
+            <h2 class="producto-nombre">Set x6 Brochas</h2>
+            <p class="producto-precio">$18.000</p>
+        </div>
+    </div>
+
+    <div id="miModal" class="modal">
+        <span class="bton-cerrar">&times;</span>
+        <img class="modal-contenido" id="imagenGrande">
+    </div>
+
+    <script>
+        const modal = document.getElementById("miModal");
+        const imagenGrande = document.getElementById("imagenGrande");
+        const botonCerrar = document.querySelector(".bton-cerrar");
+        const imagenes = document.querySelectorAll(".producto-imagen");
+
+        imagenes.forEach(imagen => {
+            imagen.addEventListener("click", () => {
+                modal.classList.add("mostrar");
+                imagenGrande.src = imagen.src;
+                imagenGrande.alt = imagen.alt;
+            });
+        });
+
+        botonCerrar.addEventListener("click", () => {
+            modal.classList.remove("mostrar");
+        });
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.remove("mostrar");
+            }
+        });
+    </script>
+
+</body>
+</html>
